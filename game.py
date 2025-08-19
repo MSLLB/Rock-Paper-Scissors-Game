@@ -1,9 +1,12 @@
 import random
 
-
-emojis={'r':'🪨', 's':'✂️', 'p':'📜'} #dictionnaire
-choices=('r','p','s')#on a mis une tupple au lieu d'une liste car cette derniere peut etre accidentelement modifiée au long du programme avec un remove ou add ,mais un tupple est fais seulement pour lire 
-
+ROCK='r'
+SCISSORS='s'
+PAPER='p'
+#on a declaré ces choix dans des constantes ,car en cas de faute de frappe(typo) un probleme surviendra , donc ceci est une meilleure pratique
+emojis={ROCK:'🪨', SCISSORS:'✂️', PAPER:'📜'} #dictionnaire
+choices=tuple(emojis.keys())#on a mis une tupple au lieu d'une liste car cette derniere peut etre accidentelement modifiée au long du programme avec un remove ou add ,mais un tupple est fais seulement pour lire 
+#emojis.keys renvoit un dict_keys,donc on le met dans la fonct tuple pour le transformer en tuple , cette methode consiste a ne pas repeter les clés (r,s,p) dans choices deja declarées dans emojis , ca s'appele DRY(dont repeat your self)
 
 def get_user_choice():
     while True:
@@ -27,9 +30,9 @@ def determine_winner(choice,cp_choice):
     if choice == cp_choice:
         print("Tie !")
     elif \
-    (choice =='s' and cp_choice=='p') or\
-    (choice=='r' and cp_choice=='s')or\
-    (choice=="r" and cp_choice=="p"):
+    (choice ==SCISSORS and cp_choice==PAPER) or\
+    (choice==ROCK and cp_choice==SCISSORS)or\
+    (choice==ROCK and cp_choice==PAPER):
 
         print('You Win !')
     else:
